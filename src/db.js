@@ -10,6 +10,8 @@ const pool = new Pool({
     database: process.env.DB_NAME
 });
 
+export default pool;
+
 try {
     await pool.query("SELECT NOW()");
     console.log("PostgreSQL connected successfully!");
