@@ -21,7 +21,7 @@ services:
     environment:
       PORT: 3001
       FRONTEND_ORIGIN: http://localhost:5173
-      DATABASE_HOST: db
+      DB_HOST: db
     ports:
       - "3001:3001"
     depends_on:

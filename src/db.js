@@ -1,19 +1,18 @@
-import pg from 'pg';
+import pg from "pg";
 
 const { Pool } = pg;
 
-const poolConfig = {
-  connectionString: process.env.DATABASE_URL
-};
-
-if (process.env.DATABASE_HOST) {
-  poolConfig.host = process.env.DATABASE_HOST;
-}
-
-const pool = new Pool(poolConfig);
-
-pool.on('error', (error) => {
-  console.error('Unexpected PostgreSQL pool error:', error);
+const pool = new Pool({
+    host: process.env.DB_HOST || "db",
+    port: Number(process.env.DB_PORT || 5432),
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
+    database: process.env.DB_NAME
 });
 
-export default pool;
+try {
+    await pool.query("SELECT NOW()");
+    console.log("PostgreSQL connected successfully!");
+} catch (error) {
+    console.error("Could not connect to PostgreSQL:", error);
+}
